@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub FAQ Chatbot</title>
+
+  <!-- Google Font: Inter for a clean, modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================================================================
+       PAGE WRAPPER
+       =================================================================== -->
+  <div class="page-wrapper">
+
+    <!-- ---------------------------------------------------------------
+         HEADER
+         --------------------------------------------------------------- -->
+    <header class="app-header">
+      <div class="header-inner">
+        <!-- Bot avatar / logo -->
+        <div class="header-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+            <path d="M12 2a2 2 0 0 1 2 2v1h1a3 3 0 0 1 3 3v1h.5a1.5 1.5 0 0 1 0 3H18v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3h-.5a1.5 1.5 0 0 1 0-3H6V8a3 3 0 0 1 3-3h1V4a2 2 0 0 1 2-2zm-2 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+          </svg>
+        </div>
+
+        <div class="header-text">
+          <h1 class="header-title">LearnHub Assistant</h1>
+          <span class="header-subtitle">Online Learning Platform · FAQ Bot</span>
+        </div>
+
+        <!-- Live status badge -->
+        <div class="status-badge" aria-label="Bot status: online">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ---------------------------------------------------------------
+         MAIN CHAT CONTAINER
+         --------------------------------------------------------------- -->
+    <main class="chat-container" role="main">
+
+      <!-- Chat message area – messages are injected here by script.js -->
+      <section
+        id="chat-window"
+        class="chat-window"
+        aria-live="polite"
+        aria-label="Chat messages"
+      >
+        <!-- Welcome message (static, always visible) -->
+        <div class="message bot-message welcome-message" role="article">
+          <div class="avatar bot-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M12 2a2 2 0 0 1 2 2v1h1a3 3 0 0 1 3 3v1h.5a1.5 1.5 0 0 1 0 3H18v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3h-.5a1.5 1.5 0 0 1 0-3H6V8a3 3 0 0 1 3-3h1V4a2 2 0 0 1 2-2zm-2 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+            </svg>
+          </div>
+          <div class="bubble">
+            <p>👋 Hello! I'm the <strong>LearnHub Assistant</strong>.</p>
+            <p>I can answer questions about our online learning platform — courses, enrollment, certificates, payments, accounts, and more.</p>
+            <p>Type your question below and press <strong>Enter</strong> or click <strong>Send</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typing indicator (hidden by default, shown while bot is "thinking") -->
+      <div id="typing-indicator" class="typing-indicator hidden" aria-label="Bot is typing" aria-live="polite">
+        <div class="avatar bot-avatar" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M12 2a2 2 0 0 1 2 2v1h1a3 3 0 0 1 3 3v1h.5a1.5 1.5 0 0 1 0 3H18v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3h-.5a1.5 1.5 0 0 1 0-3H6V8a3 3 0 0 1 3-3h1V4a2 2 0 0 1 2-2zm-2 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+          </svg>
+        </div>
+        <div class="typing-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ---------------------------------------------------------------
+         INPUT AREA
+         --------------------------------------------------------------- -->
+    <footer class="input-area">
+
+      <!-- Validation / error banner (hidden by default) -->
+      <div id="error-banner" class="error-banner hidden" role="alert" aria-live="assertive">
+        <span id="error-text">Please enter a question before sending.</span>
+        <button
+          class="error-close"
+          onclick="document.getElementById('error-banner').classList.add('hidden')"
+          aria-label="Close error message"
+        >✕</button>
+      </div>
+
+      <div class="input-row">
+        <!-- Text input -->
+        <label for="user-input" class="visually-hidden">Type your question</label>
+        <input
+          id="user-input"
+          type="text"
+          class="user-input"
+          placeholder="Ask a question about LearnHub…"
+          maxlength="500"
+          autocomplete="off"
+          aria-label="Type your question here"
+        />
+
+        <!-- Send button -->
+        <button
+          id="send-btn"
+          class="btn btn-send"
+          aria-label="Send message"
+          title="Send (Enter)"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+          <span>Send</span>
+        </button>
+
+        <!-- Clear chat button -->
+        <button
+          id="clear-btn"
+          class="btn btn-clear"
+          aria-label="Clear chat history"
+          title="Clear chat"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <!-- Character counter -->
+      <div class="char-counter" aria-live="polite">
+        <span id="char-count">0</span> / 500
+      </div>
+
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
